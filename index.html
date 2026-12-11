@@ -69,7 +69,8 @@ ul.miss{padding-left:18px;margin:8px 0}
 <script>
 const $=s=>document.querySelector(s);
 const ITEMS=[];
-const add=(t,o)=>ITEMS.push(Object.assign({t:t,id:t+ITEMS.length},o));
+const hs=s=>{let x=0;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))|0;return (x>>>0).toString(36)};
+const add=(t,o)=>{const id=t+hs(o.it?o.it[0]:o.cl?o.cl[0]:o.q);if(ITEMS.some(i=>i.id==id))return;ITEMS.push(Object.assign({t:t,id:id},o))};
 const rows=[
 ["Quantos dias e noites choveu durante o dilúvio?",["7","40","100","150"],1,"Gênesis 7:12","Depois da chuva, Deus firmou uma aliança com Noé."],
 ["Quem foi lançado na cova dos leões por continuar orando?",["José","Jonas","Daniel","Elias"],2,"Daniel 6","Daniel confiou em Deus e foi guardado."],
@@ -84,6 +85,33 @@ const rows=[
 ["Quem construiu a arca?",["Abraão","Noé","Moisés","Ló"],1,"Gênesis 6:14",""],
 ["Quantos livros tem a Bíblia protestante?",["39","66","73","81"],1,"Antigo e Novo Testamento","39 no Antigo Testamento e 27 no Novo."]
 ];
+rows.push(
+["Quem foi o pai de João Batista?",["Zacarias","Simeão","José","Eli"],0,"Lucas 1:13",""],
+["Quantos filhos homens teve Jacó?",["10","12","7","13"],1,"Gênesis 35:22-26","Eles deram origem às doze tribos de Israel."],
+["Quem interpretou os sonhos do Faraó no Egito?",["José","Daniel","Moisés","Arão"],0,"Gênesis 41",""],
+["Qual mulher foi juíza e liderou Israel junto com Baraque?",["Débora","Ester","Miriã","Rute"],0,"Juízes 4",""],
+["Quem negou Jesus três vezes?",["Judas","Pedro","Tomé","André"],1,"Lucas 22:61-62","Depois, Jesus restaurou Pedro com amor."],
+["Quem subiu numa figueira para ver Jesus passar?",["Zaqueu","Mateus","Nicodemos","Bartimeu"],0,"Lucas 19:1-10",""],
+["Qual foi o primeiro milagre de Jesus, segundo João?",["Multiplicar os pães","Transformar água em vinho","Curar um cego","Andar sobre as águas"],1,"João 2:1-11","Aconteceu numa festa de casamento em Caná."],
+["Quem pediu sabedoria a Deus em vez de riquezas?",["Salomão","Davi","Ezequias","Josias"],0,"1 Reis 3:9-12",""],
+["Quantos dias Jesus jejuou no deserto?",["3","7","40","50"],2,"Mateus 4:2",""],
+["Em que monte Moisés recebeu os Dez Mandamentos?",["Sinai","Carmelo","Sião","Oliveiras"],0,"Êxodo 19 e 20",""],
+["Quem foi vendido pelos irmãos como escravo?",["José","Benjamim","Rúben","Judá"],0,"Gênesis 37",""],
+["Quem escreveu a maior parte dos Salmos?",["Davi","Moisés","Salomão","Asafe"],0,"Livro de Salmos",""],
+["Quem foi o primeiro mártir cristão?",["Estêvão","Tiago","Paulo","Barnabé"],0,"Atos 7",""],
+["Qual discípulo entregou Jesus por trinta moedas de prata?",["Judas Iscariotes","Tomé","Filipe","Simão"],0,"Mateus 26:14-16",""],
+["Quem foi a mãe do profeta Samuel?",["Ana","Sara","Rebeca","Lia"],0,"1 Samuel 1",""],
+["Quantas pragas Deus enviou sobre o Egito?",["7","10","12","40"],1,"Êxodo 7 a 12",""],
+["Quem lutou com o anjo e recebeu o nome Israel?",["Jacó","Esaú","Isaque","Abraão"],0,"Gênesis 32:28",""],
+["Qual era a profissão de Pedro e André antes de seguirem Jesus?",["Carpinteiros","Pescadores","Cobradores de impostos","Pastores"],1,"Mateus 4:18-20",""],
+["Qual irmão de Moisés o ajudou a falar diante do Faraó?",["Arão","Calebe","Josué","Hur"],0,"Êxodo 4:14-16",""],
+["Em que rio Jesus foi batizado?",["Jordão","Eufrates","Nilo","Tigre"],0,"Mateus 3:13",""],
+["Quem foi a esposa de Abraão que deu à luz Isaque na velhice?",["Sara","Agar","Rebeca","Raquel"],0,"Gênesis 21:1-3",""],
+["Quem pediu a Pilatos o corpo de Jesus para sepultá-lo?",["José de Arimateia","Nicodemos","Pedro","João"],0,"Mateus 27:57-58",""],
+["Qual profeta foi levado ao céu num carro de fogo?",["Elias","Eliseu","Isaías","Jeremias"],0,"2 Reis 2:11",""],
+["Quantos livros tem o Novo Testamento?",["27","39","21","30"],0,"Novo Testamento",""],
+["Quem foi lançado na fornalha ardente com Sadraque e Mesaque?",["Abede-Nego","Daniel","Esdras","Neemias"],0,"Daniel 3","Deus os guardou no meio do fogo."]
+);
 rows.forEach(r=>add("q",{q:r[0],o:r[1],a:r[2],ref:r[3],n:r[4]}));
 const verses=[
 ["O Senhor é o meu ___, nada me faltará.",["pastor","rei","escudo","refúgio"],0,"Salmo 23:1"],
@@ -94,6 +122,17 @@ const verses=[
 ["Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu ___.",["Deus","Pastor","Rei","Escudo"],0,"Isaías 41:10"],
 ["Vinde a mim, todos os que estais cansados e ___, e eu vos aliviarei.",["oprimidos","famintos","tristes","sozinhos"],0,"Mateus 11:28"]
 ];
+verses.push(
+["Deus é o nosso refúgio e fortaleza, socorro bem ___ na angústia.",["presente","certo","rápido","forte"],0,"Salmo 46:1"],
+["E sabemos que todas as coisas contribuem juntamente para o ___ daqueles que amam a Deus.",["bem","louvor","descanso","crescimento"],0,"Romanos 8:28"],
+["Eu sou o caminho, e a ___, e a vida; ninguém vem ao Pai, senão por mim.",["verdade","luz","porta","paz"],0,"João 14:6"],
+["Esforça-te, e tem bom ___; não pasmes, nem te espantes, porque o Senhor teu Deus é contigo, por onde quer que andares.",["ânimo","passo","rumo","juízo"],0,"Josué 1:9"],
+["O Senhor é a minha ___ e a minha salvação; a quem temerei?",["luz","rocha","força","paz"],0,"Salmo 27:1"],
+["Ensina a criança no ___ em que deve andar, e, até quando envelhecer, não se desviará dele.",["caminho","templo","temor","tempo"],0,"Provérbios 22:6"],
+["Agora, pois, permanecem a fé, a ___ e o amor, estes três, mas o maior destes é o amor.",["esperança","justiça","paz","oração"],0,"1 Coríntios 13:13"],
+["Mas, buscai primeiro o ___ de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.",["reino","caminho","templo","nome"],0,"Mateus 6:33"],
+["Porque pela ___ sois salvos, por meio da fé; e isto não vem de vós, é dom de Deus.",["graça","obra","lei","força"],0,"Efésios 2:8"]
+);
 verses.forEach(r=>add("v",{q:r[0],o:r[1],a:r[2],ref:r[3]}));
 const lines=[
 [["Criação","Dilúvio","Torre de Babel","Chamado de Abraão"],"Gênesis 1 a 12"],
@@ -101,6 +140,12 @@ const lines=[
 [["Nascimento em Belém","Batismo no Jordão","Última Ceia","Ressurreição"],"Evangelhos"],
 [["Saul vira rei","Davi vira rei","Salomão constrói o Templo","Exílio na Babilônia"],"Reis e Crônicas"]
 ];
+lines.push(
+[["Abraão","Isaque","Jacó","José no Egito"],"Gênesis 12 a 50"],
+[["Entrada em Jerusalém","Última Ceia","Crucificação","Ascensão"],"Evangelhos e Atos"],
+[["Pentecostes","Martírio de Estêvão","Conversão de Paulo","Primeira viagem missionária"],"Atos 2 a 13"],
+[["Reino unido sob Davi","Divisão do reino","Queda de Samaria","Queda de Jerusalém"],"Reis e Crônicas"]
+);
 lines.forEach(r=>add("o",{q:"Coloque os acontecimentos em ordem, do primeiro ao último.",it:r[0],ref:r[1]}));
 const who=[
 [["Fui pastor de ovelhas.","Escrevi muitos salmos.","Derrotei um gigante com uma funda."],["Davi","Saul","Samuel","Salomão"],0,"1 Samuel 16 e 17"],
@@ -109,12 +154,19 @@ const who=[
 [["Eu era moabita.","Fui viver em Belém com minha sogra.","Colhi espigas no campo de Boaz."],["Rute","Noemi","Ester","Raquel"],0,"Livro de Rute"],
 [["Fui salvo dentro de um cesto no rio.","Falei com Deus diante de uma sarça ardente.","Conduzi um povo para fora do Egito."],["Moisés","Arão","Josué","Elias"],0,"Êxodo 2 a 14"]
 ];
+who.push(
+[["Fui levado cativo para a Babilônia.","Interpretei sonhos do rei.","Passei uma noite na cova dos leões."],["Daniel","Ezequiel","Esdras","Neemias"],0,"Daniel 1 a 6"],
+[["Eu morava em Nazaré.","Um anjo me trouxe uma notícia inesperada.","Dei à luz o Salvador em Belém."],["Maria","Isabel","Marta","Ana"],0,"Lucas 1 e 2"],
+[["Eu era pescador na Galileia.","Andei sobre as águas por alguns instantes.","Preguei no dia de Pentecostes."],["Pedro","André","Tiago","João"],0,"Mateus 14 e Atos 2"],
+[["Deixei a minha terra por um chamado de Deus.","Recebi a promessa de uma grande descendência.","Estive pronto para oferecer meu filho Isaque."],["Abraão","Noé","Jacó","Ló"],0,"Gênesis 12 a 22"]
+);
 who.forEach(r=>add("w",{cl:r[0],o:r[1],a:r[2],ref:r[3]}));
 const TAG={q:"Pergunta",v:"Complete o versículo",o:"Linha do tempo",w:"Quem sou eu?"};
 const LV=[[0,"Semente","🌱"],[60,"Broto","🌿"],[150,"Muda","🪴"],[300,"Árvore","🌳"],[500,"Videira frutífera","🍇"]];
 
-let S={m:{},xp:0,streak:0,last:""};
+let S={m:{},xp:0,streak:0,last:"",seen:[]};
 try{const r=localStorage.getItem("jp1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.seen))S.seen=[];
 const save=()=>{try{localStorage.setItem("jp1",JSON.stringify(S))}catch(e){}};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const lvl=()=>{let k=0;LV.forEach((l,i)=>{if(S.xp>=l[0])k=i});return k};
@@ -125,28 +177,36 @@ function head(){
  $("#xpbar").style.width=(n?Math.min(100,(S.xp-l[0])/(n[0]-l[0])*100):100)+"%";
  $("#hinfo").textContent=S.xp+" pontos de sabedoria"+(n?", faltam "+(n[0]-S.xp)+" para “"+n[1]+"”":"")+(S.streak?" | 🔥 "+S.streak+(S.streak>1?" dias":" dia"):"");
 }
-const mastered=()=>ITEMS.filter(i=>(S.m[i.id]||0)>=3).length;
+const seenCount=()=>ITEMS.filter(i=>S.seen.includes(i.id)).length;
 
 function home(){
  head();
  $("#app").innerHTML=`<div class="card"><h1>Jornada da Palavra</h1>
  <p>Cada jornada tem 8 desafios: perguntas, versículos para completar, linhas do tempo e o jogo “Quem sou eu?”.</p>
- <p>Os desafios que você errou voltam logo depois, e os que você menos domina aparecem mais. Acertar faz a sua videira crescer.</p>
- <div class="stat"><div><b>${mastered()}</b>dominados de ${ITEMS.length}</div><div><b>${S.streak||0}</b>dias seguidos</div></div>
+ <p>Nenhum desafio se repete até você passar por todos os do banco. Os que você errar ficam numa lista para reler no fim. Acertar faz a sua videira crescer.</p>
+ <div class="stat"><div><b>${seenCount()}</b>vistos de ${ITEMS.length}</div><div><b>${S.streak||0}</b>dias seguidos</div></div>
  <button class="btn" id="go">Começar jornada</button></div>`;
  $("#go").onclick=start;
 }
 
 let q=[],cur=null,sess=null;
 function start(){
- const pool=ITEMS.map(i=>({i:i,s:(S.m[i.id]||0)+Math.random()*2.2})).sort((a,b)=>a.s-b.s);
- q=pool.slice(0,8).map(p=>({it:p.i,retry:false}));
- sess={ok:0,xp:0,n:8,miss:[],seen:0};
+ let fresh=shuf(ITEMS.filter(i=>!S.seen.includes(i.id)));
+ let cycle=false;
+ if(fresh.length<8){
+  const keep=fresh.slice();cycle=true;S.seen=[];
+  fresh=keep.concat(shuf(ITEMS.filter(i=>!keep.includes(i))));
+ }
+ const pick8=fresh.slice(0,8);
+ q=pick8.map(i=>({it:i,retry:false}));
+ sess={ok:0,xp:0,n:pick8.length,miss:[],seen:0,cycle:cycle};
  next();
 }
 function next(){
  if(!q.length)return end();
- cur=q.shift();cur.clue=1;cur.pick=[];cur.done=false;sess.seen++;draw();
+ cur=q.shift();cur.clue=1;cur.pick=[];cur.done=false;sess.seen++;
+ if(!S.seen.includes(cur.it.id)){S.seen.push(cur.it.id);save()}
+ draw();
 }
 function topbar(){
  return `<div class="meta">${TAG[cur.it.t]}${cur.retry?", revisão":""} (desafio ${Math.min(sess.seen,sess.n)} de ${sess.n})</div>`;
@@ -198,13 +258,12 @@ function pick(k){
 }
 function finish(ok,pts,extra){
  cur.done=true;const it=cur.it;
- const gain=ok?(cur.retry?Math.ceil(pts/2):pts):0;
- if(!cur.retry){S.m[it.id]=Math.max(0,Math.min(4,(S.m[it.id]||0)+(ok?1:-1)))}
+ const gain=ok?pts:0;
  if(ok)sess.ok++;
  S.xp+=gain;sess.xp+=gain;
- if(!ok){if(!sess.miss.includes(it))sess.miss.push(it);q.splice(Math.min(2,q.length),0,{it:it,retry:true})}
+ if(!ok)sess.miss.push(it);
  save();head();
- $("#fb").innerHTML=`<div class="fb ${ok?"g":"b"}"><p><b>${ok?"Correto! +"+gain+" pontos":"Quase! Esse desafio volta daqui a pouco."}</b></p>${extra?`<p>${extra}</p>`:""}<p><span class="ref">${it.ref}</span>${it.n?" "+it.n:""}</p></div><button class="btn" id="nx">${q.length?"Próximo desafio":"Ver resultado"}</button>`;
+ $("#fb").innerHTML=`<div class="fb ${ok?"g":"b"}"><p><b>${ok?"Correto! +"+gain+" pontos":"Não foi dessa vez."}</b></p>${extra?`<p>${extra}</p>`:""}<p><span class="ref">${it.ref}</span>${it.n?" "+it.n:""}</p></div><button class="btn" id="nx">${q.length?"Próximo desafio":"Ver resultado"}</button>`;
  $("#nx").onclick=next;$("#nx").focus();
 }
 function end(){
@@ -213,6 +272,7 @@ function end(){
  save();head();
  const k=lvl();
  $("#app").innerHTML=`<div class="card"><h1>Jornada concluída</h1><p>Sua videira agora é: <b>${LV[k][2]} ${LV[k][1]}</b>.</p>
+ ${sess.cycle?"<p>Você passou por todos os desafios do banco! Um novo ciclo começou nesta jornada.</p>":`<p>Restam ${ITEMS.length-seenCount()} desafios inéditos neste ciclo.</p>`}
  <div class="stat"><div><b>${sess.ok}</b>acertos de ${sess.n}</div><div><b>+${sess.xp}</b>pontos</div></div>
  ${sess.miss.length?`<p>Para reler antes da próxima jornada:</p><ul class="miss">${sess.miss.map(m=>`<li>${m.t=="v"?m.q.replace("___","<b>"+m.o[m.a]+"</b>"):(m.q||"Quem sou eu?")} <span class="ref">(${m.ref})</span></li>`).join("")}</ul>`:`<p>Nenhum erro nesta jornada. Que a Palavra continue guiando o seu caminho.</p>`}
  <div class="row"><button class="btn" id="again">Nova jornada</button><button class="btn alt" id="reset">Zerar progresso</button></div></div>`;
@@ -220,7 +280,7 @@ function end(){
  let armed=false;
  $("#reset").onclick=function(){
   if(!armed){armed=true;this.textContent="Toque de novo para confirmar";return}
-  S={m:{},xp:0,streak:0,last:""};save();home();
+  S={m:{},xp:0,streak:0,last:"",seen:[]};save();home();
  };
 }
 home();
