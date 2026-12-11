@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Jornada da Palavra</title>
+<meta name="claude:search" content="Jogo cristão de conhecimento bíblico em português. A pessoa joga jornadas de 8 desafios: perguntas, versículos para completar, linhas do tempo e o jogo Quem sou eu. Erros voltam para revisão e o progresso faz uma videira crescer. Parecido com quiz bíblico e jogo de memorização.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3a3f8f">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eceff6;--card:#fff;--ink:#1c2340;--mut:#5d6585;--pri:#3a3f8f;--ok:#1b7f6e;--okbg:#dff3ee;--bad:#b83c52;--badbg:#f9e4e8;--gold:#d99a1e;--line:#d5daea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12162b;--card:#1c2240;--ink:#eef0fb;--mut:#a3aad0;--pri:#9aa2f5;--ok:#58d0b8;--okbg:#17372f;--bad:#f27d93;--badbg:#3d1f2a;--gold:#f0b94a;--line:#323a63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12162b;--card:#1c2240;--ink:#eef0fb;--mut:#a3aad0;--pri:#9aa2f5;--ok:#58d0b8;--okbg:#17372f;--bad:#f27d93;--badbg:#3d1f2a;--gold:#f0b94a;--line:#323a63;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.vine{font-size:38px;line-height:1}
+.hd{flex:1}
+.hd b{font:600 17px Georgia,"Times New Roman",serif}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:5px 0 3px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:8px;transition:width .5s}
+.hd small,.meta{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0 0 12px;line-height:1.3}
+h1{font-size:28px}h2{font-size:21px}
+.verse{font:italic 20px/1.6 Georgia,"Times New Roman",serif;margin:8px 0 16px}
+.blank{display:inline-block;min-width:72px;border-bottom:2px solid var(--gold);text-align:center;font-style:normal;font-weight:700;color:var(--pri)}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{text-align:left;padding:13px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:12px}
+.opt:hover:not(:disabled){border-color:var(--pri)}
+.opt:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:600;margin-top:14px}
+:root:not([data-theme="light"]) .btn{color:#12162b}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.clue{padding:10px 14px;border-left:4px solid var(--gold);background:var(--bg);border-radius:0 10px 10px 0;margin:8px 0}
+.fb{margin-top:16px;padding:14px;border-radius:12px}
+.fb.g{background:var(--okbg)}.fb.b{background:var(--badbg)}
+.fb p{margin:4px 0}
+.ref{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:10px 13px;border:1.5px solid var(--line);background:var(--card);border-radius:20px}
+.chip:disabled{opacity:.35}
+.slots{counter-reset:s;display:grid;gap:8px;margin:12px 0;padding:0;list-style:none}
+.slots li{counter-increment:s;min-height:44px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mut)}
+.slots li.f{border-style:solid;border-color:var(--pri);color:var(--ink)}
+.slots li::before{content:counter(s)". ";font-weight:700;color:var(--gold)}
+.stat{display:flex;gap:18px;margin:12px 0}
+.stat div{flex:1;text-align:center;padding:12px;background:var(--bg);border-radius:12px}
+.stat b{display:block;font-size:26px;font-family:Georgia,serif}
+ul.miss{padding-left:18px;margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="vine" id="vine" aria-hidden="true">🌱</div>
+ <div class="hd"><b id="lname"></b><div class="bar"><i id="xpbar"></i></div><small id="hinfo"></small></div>
+</header>
+<div id="app"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const ITEMS=[];
+const add=(t,o)=>ITEMS.push(Object.assign({t:t,id:t+ITEMS.length},o));
+const rows=[
+["Quantos dias e noites choveu durante o dilúvio?",["7","40","100","150"],1,"Gênesis 7:12","Depois da chuva, Deus firmou uma aliança com Noé."],
+["Quem foi lançado na cova dos leões por continuar orando?",["José","Jonas","Daniel","Elias"],2,"Daniel 6","Daniel confiou em Deus e foi guardado."],
+["Qual é o primeiro livro da Bíblia?",["Êxodo","Gênesis","Salmos","Mateus"],1,"Gênesis 1:1","“No princípio, Deus criou os céus e a terra.”"],
+["Quem derrotou o gigante Golias?",["Saul","Jônatas","Davi","Samuel"],2,"1 Samuel 17","Davi venceu confiando no nome do Senhor."],
+["Quantos apóstolos Jesus escolheu?",["7","10","12","70"],2,"Marcos 3:14",""],
+["Em que cidade Jesus nasceu?",["Nazaré","Belém","Jerusalém","Cafarnaum"],1,"Mateus 2:1",""],
+["Quem foi engolido por um grande peixe?",["Jonas","Pedro","Noé","Elias"],0,"Jonas 1:17","Jonas orou e foi levantado para cumprir sua missão."],
+["Qual fruto do Espírito é citado primeiro em Gálatas 5:22?",["Alegria","Paz","Amor","Fé"],2,"Gálatas 5:22",""],
+["Quem foi escolhido para suceder Moisés?",["Calebe","Josué","Arão","Gideão"],1,"Josué 1:1-2",""],
+["Qual é o último livro da Bíblia?",["Judas","Atos","Malaquias","Apocalipse"],3,"Apocalipse 22",""],
+["Quem construiu a arca?",["Abraão","Noé","Moisés","Ló"],1,"Gênesis 6:14",""],
+["Quantos livros tem a Bíblia protestante?",["39","66","73","81"],1,"Antigo e Novo Testamento","39 no Antigo Testamento e 27 no Novo."]
+];
+rows.forEach(r=>add("q",{q:r[0],o:r[1],a:r[2],ref:r[3],n:r[4]}));
+const verses=[
+["O Senhor é o meu ___, nada me faltará.",["pastor","rei","escudo","refúgio"],0,"Salmo 23:1"],
+["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele ___ não pereça, mas tenha a vida eterna.",["crê","espera","ora","serve"],0,"João 3:16"],
+["Posso todas as coisas em Cristo que me ___.",["fortalece","ama","chama","guia"],0,"Filipenses 4:13"],
+["Confia no Senhor de todo o teu ___, e não te estribes no teu próprio entendimento.",["coração","caminho","tempo","espírito"],0,"Provérbios 3:5"],
+["Lâmpada para os meus pés é a tua palavra, e luz para o meu ___.",["caminho","coração","rosto","lar"],0,"Salmo 119:105"],
+["Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu ___.",["Deus","Pastor","Rei","Escudo"],0,"Isaías 41:10"],
+["Vinde a mim, todos os que estais cansados e ___, e eu vos aliviarei.",["oprimidos","famintos","tristes","sozinhos"],0,"Mateus 11:28"]
+];
+verses.forEach(r=>add("v",{q:r[0],o:r[1],a:r[2],ref:r[3]}));
+const lines=[
+[["Criação","Dilúvio","Torre de Babel","Chamado de Abraão"],"Gênesis 1 a 12"],
+[["Pragas do Egito","Travessia do Mar Vermelho","Dez Mandamentos no Sinai","Queda de Jericó"],"Êxodo a Josué"],
+[["Nascimento em Belém","Batismo no Jordão","Última Ceia","Ressurreição"],"Evangelhos"],
+[["Saul vira rei","Davi vira rei","Salomão constrói o Templo","Exílio na Babilônia"],"Reis e Crônicas"]
+];
+lines.forEach(r=>add("o",{q:"Coloque os acontecimentos em ordem, do primeiro ao último.",it:r[0],ref:r[1]}));
+const who=[
+[["Fui pastor de ovelhas.","Escrevi muitos salmos.","Derrotei um gigante com uma funda."],["Davi","Saul","Samuel","Salomão"],0,"1 Samuel 16 e 17"],
+[["Fui criada por meu primo depois de ficar órfã.","Tornei-me rainha da Pérsia.","Arrisquei a vida para salvar o meu povo."],["Ester","Rute","Débora","Maria"],0,"Livro de Ester"],
+[["Eu perseguia os cristãos.","Encontrei Jesus no caminho de Damasco.","Escrevi várias cartas às igrejas."],["Paulo","Pedro","Barnabé","Timóteo"],0,"Atos 9"],
+[["Eu era moabita.","Fui viver em Belém com minha sogra.","Colhi espigas no campo de Boaz."],["Rute","Noemi","Ester","Raquel"],0,"Livro de Rute"],
+[["Fui salvo dentro de um cesto no rio.","Falei com Deus diante de uma sarça ardente.","Conduzi um povo para fora do Egito."],["Moisés","Arão","Josué","Elias"],0,"Êxodo 2 a 14"]
+];
+who.forEach(r=>add("w",{cl:r[0],o:r[1],a:r[2],ref:r[3]}));
+const TAG={q:"Pergunta",v:"Complete o versículo",o:"Linha do tempo",w:"Quem sou eu?"};
+const LV=[[0,"Semente","🌱"],[60,"Broto","🌿"],[150,"Muda","🪴"],[300,"Árvore","🌳"],[500,"Videira frutífera","🍇"]];
+
+let S={m:{},xp:0,streak:0,last:""};
+try{const r=localStorage.getItem("jp1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem("jp1",JSON.stringify(S))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lvl=()=>{let k=0;LV.forEach((l,i)=>{if(S.xp>=l[0])k=i});return k};
+
+function head(){
+ const k=lvl(),l=LV[k],n=LV[k+1];
+ $("#vine").textContent=l[2];$("#lname").textContent=l[1];
+ $("#xpbar").style.width=(n?Math.min(100,(S.xp-l[0])/(n[0]-l[0])*100):100)+"%";
+ $("#hinfo").textContent=S.xp+" pontos de sabedoria"+(n?", faltam "+(n[0]-S.xp)+" para “"+n[1]+"”":"")+(S.streak?" | 🔥 "+S.streak+(S.streak>1?" dias":" dia"):"");
+}
+const mastered=()=>ITEMS.filter(i=>(S.m[i.id]||0)>=3).length;
+
+function home(){
+ head();
+ $("#app").innerHTML=`<div class="card"><h1>Jornada da Palavra</h1>
+ <p>Cada jornada tem 8 desafios: perguntas, versículos para completar, linhas do tempo e o jogo “Quem sou eu?”.</p>
+ <p>Os desafios que você errou voltam logo depois, e os que você menos domina aparecem mais. Acertar faz a sua videira crescer.</p>
+ <div class="stat"><div><b>${mastered()}</b>dominados de ${ITEMS.length}</div><div><b>${S.streak||0}</b>dias seguidos</div></div>
+ <button class="btn" id="go">Começar jornada</button></div>`;
+ $("#go").onclick=start;
+}
+
+let q=[],cur=null,sess=null;
+function start(){
+ const pool=ITEMS.map(i=>({i:i,s:(S.m[i.id]||0)+Math.random()*2.2})).sort((a,b)=>a.s-b.s);
+ q=pool.slice(0,8).map(p=>({it:p.i,retry:false}));
+ sess={ok:0,xp:0,n:8,miss:[],seen:0};
+ next();
+}
+function next(){
+ if(!q.length)return end();
+ cur=q.shift();cur.clue=1;cur.pick=[];cur.done=false;sess.seen++;draw();
+}
+function topbar(){
+ return `<div class="meta">${TAG[cur.it.t]}${cur.retry?", revisão":""} (desafio ${Math.min(sess.seen,sess.n)} de ${sess.n})</div>`;
+}
+function draw(){
+ const it=cur.it;let h=`<div class="card">${topbar()}`;
+ if(it.t=="o"){
+  cur.chips=shuf(it.it.map((t,i)=>({t:t,i:i})));
+  h+=`<h2>${it.q}</h2><ol class="slots" id="slots">${it.it.map(()=>"<li></li>").join("")}</ol><div class="chips" id="chips"></div><button class="btn alt" id="undo">Desfazer</button>`;
+ }else{
+  if(!cur.opts)cur.opts=shuf(it.o.map((t,i)=>({t:t,ok:i==it.a})));
+  if(it.t=="w"){
+   h+=`<h2>Quem sou eu?</h2><div id="clues">${it.cl.slice(0,cur.clue).map(c=>`<div class="clue">${c}</div>`).join("")}</div>`;
+   if(cur.clue<3)h+=`<button class="btn alt" id="more">Mais uma pista (vale menos)</button>`;
+   h+=`<p class="meta">Valendo ${[15,10,5][cur.clue-1]} pontos</p>`;
+  }else if(it.t=="v"){
+   h+=`<h2>Complete o versículo</h2><p class="verse">${it.q.replace("___",'<span class="blank" id="bl">&nbsp;</span>')}</p>`;
+  }else h+=`<h2>${it.q}</h2>`;
+  h+=`<div class="opts" id="opts">${cur.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o.t}</button>`).join("")}</div>`;
+ }
+ h+=`<div id="fb"></div></div>`;
+ $("#app").innerHTML=h;head();
+ if(it.t=="o"){paintO();$("#undo").onclick=()=>{if(!cur.done){cur.pick.pop();paintO()}}}
+ else{
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  const m=$("#more");if(m)m.onclick=()=>{cur.clue++;draw()};
+ }
+}
+function paintO(){
+ const it=cur.it;
+ const lis=document.querySelectorAll("#slots li");
+ lis.forEach((li,i)=>{const p=cur.pick[i];li.textContent=p?it.it[p.i]:"";li.className=p?"f":""});
+ $("#chips").innerHTML=cur.chips.map((c,k)=>`<button class="chip" data-k="${k}" ${cur.pick.includes(c)?"disabled":""}>${c.t}</button>`).join("");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  if(cur.done)return;cur.pick.push(cur.chips[+b.dataset.k]);paintO();
+  if(cur.pick.length==it.it.length){
+   const ok=cur.pick.every((p,i)=>p.i==i);
+   lis.forEach((li,i)=>li.style.borderColor=cur.pick[i].i==i?"var(--ok)":"var(--bad)");
+   finish(ok,10,ok?"":"Ordem certa: "+it.it.map((t,i)=>(i+1)+". "+t).join("; ")+".");
+  }
+ });
+}
+function pick(k){
+ if(cur.done)return;
+ const it=cur.it,ok=cur.opts[k].ok;
+ document.querySelectorAll(".opt").forEach((b,i)=>{b.disabled=true;if(cur.opts[i].ok)b.classList.add("ok");else if(i==k)b.classList.add("no")});
+ const bl=$("#bl");if(bl)bl.textContent=it.o[it.a];
+ finish(ok,it.t=="w"?[15,10,5][cur.clue-1]:10,ok?"":"Resposta: "+it.o[it.a]+".");
+}
+function finish(ok,pts,extra){
+ cur.done=true;const it=cur.it;
+ const gain=ok?(cur.retry?Math.ceil(pts/2):pts):0;
+ if(!cur.retry){S.m[it.id]=Math.max(0,Math.min(4,(S.m[it.id]||0)+(ok?1:-1)))}
+ if(ok)sess.ok++;
+ S.xp+=gain;sess.xp+=gain;
+ if(!ok){if(!sess.miss.includes(it))sess.miss.push(it);q.splice(Math.min(2,q.length),0,{it:it,retry:true})}
+ save();head();
+ $("#fb").innerHTML=`<div class="fb ${ok?"g":"b"}"><p><b>${ok?"Correto! +"+gain+" pontos":"Quase! Esse desafio volta daqui a pouco."}</b></p>${extra?`<p>${extra}</p>`:""}<p><span class="ref">${it.ref}</span>${it.n?" "+it.n:""}</p></div><button class="btn" id="nx">${q.length?"Próximo desafio":"Ver resultado"}</button>`;
+ $("#nx").onclick=next;$("#nx").focus();
+}
+function end(){
+ const t=new Date(),d=t.toISOString().slice(0,10),y=new Date(t.getTime()-864e5).toISOString().slice(0,10);
+ if(S.last!==d){S.streak=S.last===y?(S.streak||0)+1:1;S.last=d}
+ save();head();
+ const k=lvl();
+ $("#app").innerHTML=`<div class="card"><h1>Jornada concluída</h1><p>Sua videira agora é: <b>${LV[k][2]} ${LV[k][1]}</b>.</p>
+ <div class="stat"><div><b>${sess.ok}</b>acertos de ${sess.n}</div><div><b>+${sess.xp}</b>pontos</div></div>
+ ${sess.miss.length?`<p>Para reler antes da próxima jornada:</p><ul class="miss">${sess.miss.map(m=>`<li>${m.t=="v"?m.q.replace("___","<b>"+m.o[m.a]+"</b>"):(m.q||"Quem sou eu?")} <span class="ref">(${m.ref})</span></li>`).join("")}</ul>`:`<p>Nenhum erro nesta jornada. Que a Palavra continue guiando o seu caminho.</p>`}
+ <div class="row"><button class="btn" id="again">Nova jornada</button><button class="btn alt" id="reset">Zerar progresso</button></div></div>`;
+ $("#again").onclick=start;
+ let armed=false;
+ $("#reset").onclick=function(){
+  if(!armed){armed=true;this.textContent="Toque de novo para confirmar";return}
+  S={m:{},xp:0,streak:0,last:""};save();home();
+ };
+}
+home();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>

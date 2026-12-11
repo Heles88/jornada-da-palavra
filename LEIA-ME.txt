@@ -1,0 +1,19 @@
+JORNADA DA PALAVRA - app instalavel (PWA)
+
+COMO PUBLICAR (gratis, 2 minutos)
+Opcao A - Netlify Drop
+1. Acesse app.netlify.com/drop
+2. Arraste a PASTA descompactada (com index.html dentro).
+3. Abra o link gerado no Chrome do Android.
+
+Opcao B - GitHub Pages
+1. Crie um repositorio e envie todos os arquivos.
+2. Em Settings > Pages, escolha a branch main, pasta raiz.
+3. Abra o endereco gerado no Chrome do Android.
+
+COMO INSTALAR NO ANDROID
+No Chrome, abra o link, toque nos tres pontinhos e em "Instalar app"
+(ou "Adicionar a tela inicial"). Depois da primeira abertura o jogo funciona offline.
+
+OBS: o app precisa estar em HTTPS (Netlify e GitHub Pages ja fornecem).
+Para atualizar o jogo no futuro, mude o nome do cache em sw.js (jornada-v1 -> jornada-v2).
